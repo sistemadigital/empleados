@@ -1261,20 +1261,6 @@
             filter: drop-shadow(0 0 8px rgba(255, 140, 0, 0.5));
         }
 
-        /* ===== GIF AYUDANTE IA EN FOOTER (móvil) ===== */
-        .gif-ayudante-movil {
-            display: none;
-            width: 40px;
-            height: auto;
-            cursor: pointer;
-            border-radius: 8px;
-            box-shadow: 0 0 12px rgba(255, 140, 0, 0.5);
-            transition: transform 0.2s;
-        }
-        .gif-ayudante-movil:hover {
-            transform: scale(1.1);
-        }
-
         /* ===== RESPONSIVE ===== */
         @media (min-width: 769px) {
             .modules-container {
@@ -1294,9 +1280,6 @@
                 font-size: 1rem;
             }
             .sistema-movil {
-                display: none !important;
-            }
-            .gif-ayudante-movil {
                 display: none !important;
             }
         }
@@ -1449,12 +1432,6 @@
                 width: 200px;
                 right: 0;
                 left: auto;
-            }
-            .btn-asistente-ia {
-                display: none !important;
-            }
-            .gif-ayudante-movil {
-                display: block !important;
             }
         }
 
@@ -2165,7 +2142,7 @@
             .btn-pie:hover::before { opacity: 1; visibility: visible; transform: translate(-50%, 0) rotate(45deg); }
         }
 
-        /* Móvil / ventanas angostas (el botón Ayudante se oculta y lo reemplaza el GIF) */
+        /* Móvil / ventanas angostas (el botón "IA" se mantiene visible, igual que en escritorio) */
         @media (max-width: 768px) {
             .btn-pie { width: 32px; height: 32px; }
             .btn-pie svg { width: 16px; height: 16px; }
@@ -2289,10 +2266,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.5" y1="15.5" x2="21" y2="21"></line></svg>
             </button>
 
-            <!-- GIF ayudante IA (solo móvil) - único -->
-            <img src="https://github.com/sistemadigital/iconos/blob/main/vector.gif?raw=true" alt="Ayudante IA" class="gif-ayudante-movil" onclick="loadPage('https://defensoria6.github.io/ayudanteIA/')" />
-
-            <!-- IA: Ayudante IA Defensoria Oficial (escritorio; en móvil lo reemplaza el GIF) -->
+            <!-- IA: Ayudante IA Defensoria Oficial (escritorio y móvil) -->
             <button type="button" class="btn-pie btn-asistente-ia" id="btnAyudanteIA" data-tip="Ayudante IA Defensoria Oficial" aria-label="Ayudante IA Defensoria Oficial" onclick="loadPage('https://defensoria6.github.io/ayudanteIA/')">IA</button>
 
             <div class="event-banner" id="eventBanner" onclick="loadPage('https://sistemadigital.github.io/defensor-secretarios/eventos.html')">
