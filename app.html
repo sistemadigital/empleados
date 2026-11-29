@@ -1236,31 +1236,7 @@
             }
         }
 
-        /* ===== BOTÓN ASISTENTE IA (escritorio) ===== */
-        .btn-asistente-ia {
-            display: inline-flex;
-            align-items: center;
-            background: #e5e7eb;
-            border: 2px solid #ff8c00;
-            color: #ff8c00;
-            font-weight: 800;
-            font-size: 0.85rem;
-            padding: 6px 14px;
-            border-radius: 40px;
-            text-decoration: none;
-            gap: 6px;
-            box-shadow: 0 0 12px rgba(255, 140, 0, 0.5), 0 0 24px rgba(255, 140, 0, 0.2);
-            transition: transform 0.2s, box-shadow 0.2s;
-            font-family: var(--font);
-            white-space: nowrap;
-            margin-right: 8px;
-            cursor: pointer;
-        }
-
-        .btn-asistente-ia:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 20px rgba(255, 140, 0, 0.7), 0 0 40px rgba(255, 140, 0, 0.3);
-        }
+        /* ===== BOTÓN ASISTENTE IA: ahora son las letras "IA" en naranja (estilos en el bloque "BOTONES CIRCULARES", al final) ===== */
 
         /* ===== TEXTO MÓVIL con GIF ===== */
         .sistema-movil {
@@ -1727,17 +1703,7 @@
         }
         .event-banner.hay-eventos:hover { box-shadow: 0 12px 22px -8px rgba(234,88,12,.85); }
 
-        /* Ayudante IA: misma pastilla con degradado, conserva su identidad naranja */
-        .btn-asistente-ia {
-            background: linear-gradient(135deg, #f59e0b, #ea580c);
-            border: 1px solid transparent;
-            border-radius: 999px;
-            color: #fff;
-            font-weight: 700;
-            box-shadow: 0 8px 18px -10px #ea580c;
-            transition: box-shadow .2s, transform .2s;
-        }
-        .btn-asistente-ia:hover { transform: translateY(-1px); box-shadow: 0 12px 22px -10px #ea580c; }
+        /* Botón Ayudante IA: letras "IA" naranjas (ver bloque "BOTONES CIRCULARES", al final) */
 
         /* ----- Globos del pie y perfil: tarjeta blanca con aparición suave ----- */
         .menu-popup,
@@ -2047,7 +2013,6 @@
         .btn-modal:focus-visible,
         .btn-cerrar:focus-visible,
         #btnCerrarCapacitacion:focus-visible,
-        .btn-asistente-ia:focus-visible,
         .cerrar-modal-btn:focus-visible,
         .calendar-header button:focus-visible,
         .user-dropdown button:focus-visible,
@@ -2068,7 +2033,7 @@
                 transition: box-shadow .2s, color .2s;
             }
             .module-item:hover, .welcome-bar:hover, .logout-button:hover, .event-banner:hover,
-            .btn-asistente-ia:hover, .btn-modal:hover, .btn-cerrar:hover, .user-dropdown > button:hover,
+            .btn-modal:hover, .btn-cerrar:hover, .user-dropdown > button:hover,
             #btnCerrarCapacitacion:hover, .top-image-container:hover .image-large,
             .welcome-bar:hover .avatar-medium, .welcome-bar:hover .avatar-placeholder-medium,
             .avatar-option:hover { transform: none; }
@@ -2076,6 +2041,155 @@
             .menu-popup.show, .calendar-popup.show, .sistema-info-modal.show, .user-dropdown.show,
             .novedades-modal.visible, .birthday-modal-content { animation: none; }
             .modal-alerta { transform: none; transition: none; }
+        }
+
+        /* =====================================================================
+           BOTONES CIRCULARES del pie (a la izquierda del banner de eventos)
+             · .btn-buscador     → Buscador Caratulas y NNyA (icono intermitente)
+             · .btn-asistente-ia → Ayudante IA Defensoria Oficial (letras "IA" naranjas)
+           Base común .btn-pie: círculo, cartel flotante al pasar el puntero
+           (data-tip) y apertura en la misma pantalla mediante loadPage().
+           ===================================================================== */
+        .btn-pie {
+            --glow: 56, 189, 248;
+            position: relative;
+            z-index: 10;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            color: inherit;
+            font-family: var(--font);
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+            border-radius: 999px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            transition: background-color .2s, border-color .2s, box-shadow .2s, transform .2s;
+        }
+        .btn-pie svg { width: 18px; height: 18px; display: block; pointer-events: none; }
+        .btn-pie:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
+
+        /* --- Buscador: icono intermitente --- */
+        .btn-buscador {
+            margin-right: -8px;
+            animation: buscadorRing 1.4s ease-in-out infinite;
+        }
+        .btn-buscador svg { animation: buscadorBlink 1.4s ease-in-out infinite; }
+        @keyframes buscadorBlink {
+            0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px rgba(56, 189, 248, .9)); }
+            50% { opacity: .25; filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); }
+        }
+        @keyframes buscadorRing {
+            0%, 100% { box-shadow: 0 0 0 4px rgba(56, 189, 248, .28), 0 8px 18px -8px rgba(56, 189, 248, .8); }
+            50% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0), 0 8px 18px -12px rgba(56, 189, 248, 0); }
+        }
+        .btn-buscador:hover {
+            background: rgba(var(--glow), .22);
+            border-color: #38bdf8;
+            transform: translateY(-1px);
+            animation: none;
+            box-shadow: 0 0 0 4px rgba(var(--glow), .28), 0 12px 22px -10px rgba(var(--glow), .9);
+        }
+        .btn-buscador:hover svg { animation: none; opacity: 1; filter: drop-shadow(0 0 6px rgba(var(--glow), .9)); }
+
+        /* --- Ayudante IA: letras "IA" en naranja --- */
+        .btn-asistente-ia {
+            --glow: 249, 115, 22;
+            color: #f97316;
+            background: rgba(var(--glow), .14);
+            border: 1.5px solid #f97316;
+            box-shadow: 0 0 0 4px rgba(var(--glow), .16), 0 8px 18px -8px rgba(var(--glow), .75);
+            font-size: .95rem;
+            font-weight: 800;
+            letter-spacing: .02em;
+            line-height: 1;
+            text-shadow: 0 0 8px rgba(var(--glow), .55);
+        }
+        .btn-asistente-ia:hover {
+            background: rgba(var(--glow), .26);
+            transform: translateY(-1px);
+            box-shadow: 0 0 0 6px rgba(var(--glow), .2), 0 12px 22px -10px rgba(var(--glow), .9);
+        }
+
+        /* --- Cartel flotante sobre el icono (pseudo-elementos: no los toca el recoloreado del pie) --- */
+        .btn-pie::after {
+            content: attr(data-tip);
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 12px);
+            z-index: 0;
+            padding: 7px 12px;
+            white-space: nowrap;
+            background: var(--tarjeta);
+            color: var(--tinta);
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            box-shadow: var(--sombra-flota);
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: -.005em;
+            line-height: 1.2;
+            text-shadow: none;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translate(-50%, 6px);
+            transition: opacity .2s, visibility .2s, transform .25s var(--suave);
+        }
+        .btn-pie::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 7px);
+            z-index: 1;
+            width: 10px;
+            height: 10px;
+            background: var(--tarjeta);
+            border-right: 1px solid var(--borde);
+            border-bottom: 1px solid var(--borde);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translate(-50%, 6px) rotate(45deg);
+            transition: opacity .2s, visibility .2s, transform .25s var(--suave);
+        }
+        .btn-pie:focus-visible::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+        .btn-pie:focus-visible::before { opacity: 1; visibility: visible; transform: translate(-50%, 0) rotate(45deg); }
+        @media (hover: hover) {
+            .btn-pie:hover::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+            .btn-pie:hover::before { opacity: 1; visibility: visible; transform: translate(-50%, 0) rotate(45deg); }
+        }
+
+        /* Móvil / ventanas angostas (el botón Ayudante se oculta y lo reemplaza el GIF) */
+        @media (max-width: 768px) {
+            .btn-pie { width: 32px; height: 32px; }
+            .btn-pie svg { width: 16px; height: 16px; }
+            .btn-buscador { margin-right: 0; }
+            /* el cartel se ancla a la izquierda para no salirse de la pantalla */
+            .btn-pie::after { left: 0; transform: translate(0, 6px); }
+            .btn-pie::before { left: 11px; }
+            .btn-pie:focus-visible::after { transform: translate(0, 0); }
+            .btn-pie:focus-visible::before { transform: translate(-50%, 0) rotate(45deg); }
+        }
+        @media (max-width: 768px) and (hover: hover) {
+            .btn-pie:hover::after { transform: translate(0, 0); }
+            .btn-pie:hover::before { transform: translate(-50%, 0) rotate(45deg); }
+        }
+        @media (max-width: 360px) {
+            .btn-pie { width: 30px; height: 30px; }
+            .btn-pie svg { width: 15px; height: 15px; }
+        }
+
+        /* Movimiento reducido: sin parpadeo ni desplazamientos */
+        @media (prefers-reduced-motion: reduce) {
+            .btn-buscador, .btn-buscador svg { animation: none; }
+            .btn-pie:hover { transform: none; }
+            .btn-pie::after, .btn-pie::before { transition: opacity .2s, visibility .2s; }
         }
     </style>
 </head>
@@ -2170,8 +2284,16 @@
         </div>
 
         <div class="footer-right" id="footerRightArea">
+            <!-- LUPA: Buscador Caratulas y NNyA (a la izquierda del botón Ayudante IA) -->
+            <button type="button" class="btn-pie btn-buscador" id="btnBuscadorCaratulas" data-tip="Buscador Caratulas y NNyA" aria-label="Buscador Caratulas y NNyA" onclick="loadPage('https://defensoria6.github.io/pase-digital/buscador')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.5" y1="15.5" x2="21" y2="21"></line></svg>
+            </button>
+
             <!-- GIF ayudante IA (solo móvil) - único -->
             <img src="https://github.com/sistemadigital/iconos/blob/main/vector.gif?raw=true" alt="Ayudante IA" class="gif-ayudante-movil" onclick="loadPage('https://defensoria6.github.io/ayudanteIA/')" />
+
+            <!-- IA: Ayudante IA Defensoria Oficial (escritorio; en móvil lo reemplaza el GIF) -->
+            <button type="button" class="btn-pie btn-asistente-ia" id="btnAyudanteIA" data-tip="Ayudante IA Defensoria Oficial" aria-label="Ayudante IA Defensoria Oficial" onclick="loadPage('https://defensoria6.github.io/ayudanteIA/')">IA</button>
 
             <div class="event-banner" id="eventBanner" onclick="loadPage('https://sistemadigital.github.io/defensor-secretarios/eventos.html')">
                 <p id="bannerText">Cargando eventos...</p>
@@ -3336,27 +3458,6 @@
         });
 
         setInterval(() => { window.actualizarNovedades?.(); }, 30 * 60 * 1000);
-    </script>
-
-    <!-- Solo se agrega el botón de escritorio (el GIF móvil ya está en el HTML) -->
-    <script>
-        (function() {
-            document.addEventListener('DOMContentLoaded', function() {
-                const footerRight = document.getElementById('footerRightArea');
-                if (!footerRight) return;
-                const eventBanner = document.getElementById('eventBanner');
-                if (!eventBanner) return;
-
-                // Botón para escritorio
-                const btn = document.createElement('button');
-                btn.className = 'btn-asistente-ia';
-                btn.innerHTML = 'Ayudante IA Defensoria Oficial';
-                btn.onclick = function() {
-                    loadPage('https://defensoria6.github.io/ayudanteIA/');
-                };
-                footerRight.insertBefore(btn, eventBanner);
-            });
-        })();
     </script>
 
     <!-- Capacitación Jurídica: muestra "Cerrar" solo mientras esa pantalla está abierta -->
